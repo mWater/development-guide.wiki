@@ -29,3 +29,16 @@ class SomeClassComponent extends React.Component
 * Split complex components into simpler ones that each have no state. Most components should have no state whatsoever
 * Document any logic in functions
 * Use immutable objects whenever possible. That is, pass in an object as a prop and when it needs to be changed, pass out a fresh copy that has the changes, leaving the original untouched.
+* alias React.DOM as H e.g. `H = React.DOM` at the top of the file to simplify code
+* usually alias React.createElement as R e.g. `R = React.createElement` at the top of the file to simplify code
+
+Always use coffeescript-style `render`, **not** JSX:
+
+```coffeescript
+  render: ->
+    H.div style: { paddingBottom: 20, position: "relative" }, className: "hover-display-parent",
+      R SomeComponent,  # or React.createElement SomeComponent
+        someprop: somevalue
+        anotherprop: "anothervalue", # The comma here is important
+          @props.children
+```
